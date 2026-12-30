@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_api="${1:-https://api.github.com/repos/horacex/aiwre/releases/latest}"
-kpi_api="${2:-https://aiwre.io/api/kpi}"
+kpi_api="${2:-https://aiwre.990770.xyz/api/kpi}"
 notice_raw="${3:-https://raw.githubusercontent.com/horacex/aiwre/main/inbox/update-notice.latest.md}"
 
 need() {
@@ -17,7 +17,15 @@ need jq
 need grep
 need sed
 
-gh_tag="$(curl -fsSL "$repo_api" | jq -r '.tag_name // empty')"
+# Prefer the existing authenticated GitHub CLI when checking the default
+# repository. Custom API endpoints always use an unauthenticated request.
+gh_tag=""
+if [[ "$repo_api" == "https://api.github.com/repos/horacex/aiwre/releases/latest" ]] && command -v gh >/dev/null 2>&1; then
+  gh_tag="$(gh api --hostname github.com repos/horacex/aiwre/releases/latest --jq '.tag_name // empty' 2>/dev/null || true)"
+fi
+if [[ -z "$gh_tag" ]]; then
+  gh_tag="$(curl -fsSL "$repo_api" | jq -r '.tag_name // empty')"
+fi
 if [[ -z "$gh_tag" ]]; then
   echo "failed: unable to read github latest tag" >&2
   exit 1

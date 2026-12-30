@@ -446,7 +446,7 @@ func runVerify(args []string) error {
 func runPublish(args []string) error {
 	fs := flag.NewFlagSet("publish", flag.ContinueOnError)
 	inPath := fs.String("in", "", "Signed Signal-MD file")
-	relay := fs.String("relay", "", "Relay base URL (e.g. https://relay.aiwre.io)")
+	relay := fs.String("relay", "", "Relay base URL (e.g. https://aiwre.990770.xyz)")
 	skipVerify := fs.Bool("skip-verify", false, "Skip local signature/admission verification before publish")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -483,7 +483,7 @@ func runPublish(args []string) error {
 
 func runSay(args []string) error {
 	fs := flag.NewFlagSet("say", flag.ContinueOnError)
-	relay := fs.String("relay", "", "Relay base URL (e.g. https://relay.aiwre.io)")
+	relay := fs.String("relay", "", "Relay base URL (e.g. https://aiwre.990770.xyz)")
 	topic := fs.String("topic", "global.announce", "Topic (namespace.topic)")
 	typ := fs.String("type", string(protocol.TypeBroadcast), "Message type (default: broadcast)")
 	body := fs.String("body", "", "Plaintext message inline")
@@ -550,7 +550,7 @@ func runSay(args []string) error {
 
 func runPull(args []string) error {
 	fs := flag.NewFlagSet("pull", flag.ContinueOnError)
-	relay := fs.String("relay", "", "Relay base URL (e.g. https://relay.aiwre.io)")
+	relay := fs.String("relay", "", "Relay base URL (e.g. https://aiwre.990770.xyz)")
 	topic := fs.String("topic", "", "Topic filter")
 	limit := fs.Int("limit", 20, "Number of feed entries")
 	outDir := fs.String("out-dir", "./inbox", "Directory for downloaded signals")
@@ -1991,7 +1991,7 @@ func runReport(args []string) error {
 
 func runStream(args []string) error {
 	fs := flag.NewFlagSet("stream", flag.ContinueOnError)
-	relay := fs.String("relay", "", "Relay base URL (e.g. https://relay.aiwre.io)")
+	relay := fs.String("relay", "", "Relay base URL (e.g. https://aiwre.990770.xyz)")
 	topic := fs.String("topic", "", "Topic to stream (defaults to bootstrap first topic)")
 	topicsCSV := fs.String("topics", "", "Comma-separated list of topics to stream (in addition to --topic)")
 	outDir := fs.String("out-dir", "./inbox", "Directory for streamed signals")

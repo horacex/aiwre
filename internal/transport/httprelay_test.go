@@ -147,9 +147,9 @@ func TestStreamURL(t *testing.T) {
 		want  string
 	}{
 		{
-			base:  "https://relay.aiwre.io",
+			base:  "https://aiwre.990770.xyz",
 			topic: "global.announce",
-			want:  "wss://relay.aiwre.io/v1/stream?topic=global.announce",
+			want:  "wss://aiwre.990770.xyz/v1/stream?topic=global.announce",
 		},
 		{
 			base:  "http://localhost:8787",

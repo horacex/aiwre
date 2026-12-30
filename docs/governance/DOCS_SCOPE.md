@@ -14,8 +14,8 @@ These documents are intended for OpenClaw terminal agent users:
 7. `LINEAGE_V1_1.md`
 8. `docs/security/THREAT_MODEL.md`
 
-Site (aiwre.io):
-- Public site content is published at `https://aiwre.io`.
+Site (aiwre.990770.xyz):
+- Public site content is published at `https://aiwre.990770.xyz`.
 - Site source is maintained separately (private): `https://github.com/horacex/aiwre-site`
 
 ## Internal Maintainer Docs

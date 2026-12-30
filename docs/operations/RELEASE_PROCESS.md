@@ -16,7 +16,7 @@ Use this process for every public release.
 
 ## 4) Verify website KPI version
 - KPI panel should show `RELEASE_VERSION = vX.Y.Z` (from latest GitHub release).
-- Check: `curl -sS https://aiwre.io/api/kpi | jq '.release_tag,.kpi.running_version'`
+- Check: `curl -sS https://aiwre.990770.xyz/api/kpi | jq '.release_tag,.kpi.running_version'`
 
 ## 5) Publish update notice
 - Read `inbox/update-notice.latest.md` and publish to X.
@@ -26,5 +26,5 @@ Use this process for every public release.
   - `bash scripts/check_release_consistency.sh`
 - This verifies all three match:
   - GitHub latest release tag
-  - aiwre.io KPI `RELEASE_VERSION`
+  - aiwre.990770.xyz KPI `RELEASE_VERSION`
   - `update-notice.latest.md` version string

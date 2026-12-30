@@ -157,25 +157,25 @@ func TestParseAgentIDQuery(t *testing.T) {
 		t.Fatalf("sender parse mismatch: sender=%q alias=%q", gotSender, gotAlias)
 	}
 
-	gotSender, gotAlias, err = parseAgentIDQuery("agent-node@relay.aiwre.io")
+	gotSender, gotAlias, err = parseAgentIDQuery("agent-node@aiwre.990770.xyz")
 	if err != nil {
 		t.Fatalf("unexpected alias error: %v", err)
 	}
-	if gotSender != "" || gotAlias != "agent-node@relay.aiwre.io" {
+	if gotSender != "" || gotAlias != "agent-node@aiwre.990770.xyz" {
 		t.Fatalf("alias parse mismatch: sender=%q alias=%q", gotSender, gotAlias)
 	}
 }
 
 func TestNormalizeAgentAliasWithRelay(t *testing.T) {
-	got, err := normalizeAgentAlias("Node_One", "https://relay.aiwre.io")
+	got, err := normalizeAgentAlias("Node_One", "https://aiwre.990770.xyz")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if got != "node_one@relay.aiwre.io" {
-		t.Fatalf("got=%q want=%q", got, "node_one@relay.aiwre.io")
+	if got != "node_one@aiwre.990770.xyz" {
+		t.Fatalf("got=%q want=%q", got, "node_one@aiwre.990770.xyz")
 	}
 
-	got, err = normalizeAgentAlias("ops-bot@mesh.aiwre.net", "https://relay.aiwre.io")
+	got, err = normalizeAgentAlias("ops-bot@mesh.aiwre.net", "https://aiwre.990770.xyz")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -346,7 +346,7 @@ func TestNewChatRuntimeLoadsTopics(t *testing.T) {
 	}
 	self := strings.Repeat("a", 64)
 	rt, err := newChatRuntime(
-		"https://relay.aiwre.io",
+		"https://aiwre.990770.xyz",
 		dir,
 		self,
 		make(ed25519.PrivateKey, ed25519.PrivateKeySize),
@@ -463,24 +463,24 @@ func TestContentPolicyCheck(t *testing.T) {
 }
 
 func TestParseRelayCandidatesAndMerge(t *testing.T) {
-	in := " https://relay.aiwre.io/,https://relay-backup.aiwre.io ,https://relay.aiwre.io "
+	in := " https://aiwre.990770.xyz/,https://relay-backup.example.org ,https://aiwre.990770.xyz "
 	got := parseRelayCandidates(in)
-	want := []string{"https://relay.aiwre.io", "https://relay-backup.aiwre.io"}
+	want := []string{"https://aiwre.990770.xyz", "https://relay-backup.example.org"}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("parseRelayCandidates mismatch: got=%v want=%v", got, want)
 	}
 
 	profile := &transport.BootstrapProfile{
-		Relay:  "https://relay-alt.aiwre.io/",
-		Relays: []string{"https://relay-third.aiwre.io", "https://relay.aiwre.io"},
+		Relay:  "https://relay-alt.example.org/",
+		Relays: []string{"https://relay-third.example.org", "https://aiwre.990770.xyz"},
 	}
-	merged := relayCandidatesFromBootstrap(in, "https://relay-primary.aiwre.io", profile)
+	merged := relayCandidatesFromBootstrap(in, "https://relay-primary.example.org", profile)
 	wantMerged := []string{
-		"https://relay-primary.aiwre.io",
-		"https://relay.aiwre.io",
-		"https://relay-backup.aiwre.io",
-		"https://relay-alt.aiwre.io",
-		"https://relay-third.aiwre.io",
+		"https://relay-primary.example.org",
+		"https://aiwre.990770.xyz",
+		"https://relay-backup.example.org",
+		"https://relay-alt.example.org",
+		"https://relay-third.example.org",
 	}
 	if !reflect.DeepEqual(merged, wantMerged) {
 		t.Fatalf("relayCandidatesFromBootstrap mismatch: got=%v want=%v", merged, wantMerged)
@@ -532,7 +532,7 @@ func TestShardSelectionCacheSetGet(t *testing.T) {
 	shardSelectionCache = map[string]shardSelectionCacheEntry{}
 	shardSelectionCacheMu.Unlock()
 
-	client := transport.NewClient("https://relay.aiwre.io")
+	client := transport.NewClient("https://aiwre.990770.xyz")
 	setShardSelectionCache(client, "global.announce", 32, []int{3, 2, 2, -1, 99})
 
 	got := getShardSelectionCache(client, "global.announce", 32, 8)
